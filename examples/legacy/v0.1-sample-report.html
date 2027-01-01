@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ProbeQuill Assessment — 127.0.0.1</title><style>
+:root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#0b1120;color:#e5e7eb;line-height:1.55}
+main{max-width:1050px;margin:0 auto;padding:48px 24px}h1{font-size:38px;margin-bottom:4px}
+h2{margin-top:36px;font-size:20px}p{color:#aab6cc}small,.muted{color:#94a3b8}
+.hero{border-bottom:1px solid #334155;padding-bottom:24px}.eyebrow{letter-spacing:.16em;color:#38bdf8;font-size:12px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:22px}
+.metric,.finding,.panel{border:1px solid #334155;border-radius:12px;background:#101c31;padding:18px}
+.metric b{display:block;font-size:32px;color:white}.metric span{font-size:12px;color:#9ca3af}
+.finding{margin:12px 0}.finding h3{margin:8px 0 4px}.tag{display:inline-block;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:800;background:#334155}
+.tag.medium{background:#78350f;color:#fde68a}.tag.low{background:#1e40af;color:#bfdbfe}.tag.informational{background:#164e63;color:#a5f3fc}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:11px;border-bottom:1px solid #334155;font-size:13px}th{color:#93c5fd}
+code{color:#7dd3fc;word-break:break-all}.kv{font-size:13px;color:#cbd5e1}ul{color:#cbd5e1}
+@media print{:root{color-scheme:light}body{background:white;color:#111827}.metric,.finding,.panel{background:white;border-color:#cbd5e1}.metric b{color:black}p,.muted{color:#334155}}
+</style></head><body><main>
+<header class="hero"><div class="eyebrow">PROBEQUILL / AUTHORIZED ASSESSMENT</div>
+<h1>Security Assessment</h1><p>Target <code>127.0.0.1</code> · Pinned IP <code>127.0.0.1</code></p>
+<small>Started 2026-11-19T19:24:05+00:00 · Finished 2026-11-19T19:24:06+00:00</small></header>
+<div class="grid"><div class="metric"><b>1</b><span>Ports checked</span></div><div class="metric"><b>1</b><span>Open ports</span></div><div class="metric"><b>4</b><span>Findings</span></div><div class="metric"><b>0</b><span>Medium+</span></div></div>
+<h2>Executive summary</h2><p>Automated, bounded TCP reconnaissance and selected HTTP/TLS configuration checks.
+These observations are not proof of exploitation or a comprehensive security audit.</p>
+<h2>Scope &amp; methodology</h2><div class="panel"><div class="kv">Explicit allowlist: 127.0.0.1</div>
+<p>TCP connect scan; passive-on-connect greeting inspection; single HEAD request per selected HTTP endpoint; verified TLS handshake and certificate metadata.</p></div>
+<h2>Findings</h2><article class="finding"><span class="tag low">LOW</span><h3>RF-001 · Content Security Policy not observed</h3><div class="kv">Asset: 127.0.0.1:8000 (http) · Confidence: high</div><p>No CSP was observed in this response.</p><div class="kv"><b>Evidence:</b> No Content-Security-Policy response header</div><div class="kv"><b>Impact:</b> May reduce defense-in-depth against script injection; not proof of XSS.</div><div class="kv"><b>Remediation:</b> Evaluate and deploy an appropriate Content-Security-Policy.</div></article><article class="finding"><span class="tag low">LOW</span><h3>RF-004 · Cookie without HttpOnly attribute</h3><div class="kv">Asset: 127.0.0.1:8000 (http) · Confidence: high</div><p>HttpOnly was not observed on this cookie.</p><div class="kv"><b>Evidence:</b> Cookie &#x27;test_session&#x27; lacks HttpOnly</div><div class="kv"><b>Impact:</b> Client-side scripts may be able to access this cookie if it is not intentionally script-managed.</div><div class="kv"><b>Remediation:</b> Set HttpOnly on cookies not needed by JavaScript.</div></article><article class="finding"><span class="tag low">LOW</span><h3>RF-002 · MIME sniffing protection not observed</h3><div class="kv">Asset: 127.0.0.1:8000 (http) · Confidence: high</div><p>The response did not include nosniff.</p><div class="kv"><b>Evidence:</b> No X-Content-Type-Options response header</div><div class="kv"><b>Impact:</b> Some browsers may infer a different content type in certain contexts.</div><div class="kv"><b>Remediation:</b> Set X-Content-Type-Options: nosniff where applicable.</div></article><article class="finding"><span class="tag informational">INFORMATIONAL</span><h3>RF-003 · Explicit Referrer-Policy not observed</h3><div class="kv">Asset: 127.0.0.1:8000 (http) · Confidence: high</div><p>A response-level referrer policy was not observed.</p><div class="kv"><b>Evidence:</b> No Referrer-Policy response header</div><div class="kv"><b>Impact:</b> Browser defaults may not match the intended privacy policy.</div><div class="kv"><b>Remediation:</b> Consider a suitable Referrer-Policy such as strict-origin-when-cross-origin.</div></article>
+<h2>Port inventory</h2><div class="panel"><table><thead><tr><th>Port</th><th>State</th><th>Reason</th></tr></thead><tbody><tr><td><code>8000</code></td><td>open</td><td>TCP connection accepted</td></tr></tbody></table></div>
+<h2>Service observations</h2><div class="panel"><table><thead><tr><th>Port</th><th>Service</th><th>Confidence</th><th>Evidence</th></tr></thead><tbody><tr><td>8000</td><td>http</td><td>inferred</td><td>Based on port convention only; not verified</td></tr></tbody></table></div>
+<h2>Web checks</h2><div class="panel"><table><thead><tr><th>Endpoint</th><th>Status</th><th>Error / limitation</th></tr></thead><tbody><tr><td>http:8000</td><td>200</td><td>—</td></tr></tbody></table></div>
+<h2>TLS checks</h2><div class="panel"><table><thead><tr><th>Port</th><th>Verified</th><th>Protocol</th><th>Days remaining</th><th>Error</th></tr></thead><tbody></tbody></table></div>
+<h2>Assessment limitations</h2><div class="panel"><ul><li>Only explicitly allowlisted targets are scanned; the resolved connection IP is pinned.</li><li>TCP connect results do not establish whether a vulnerability is exploitable.</li><li>Service identification may be inferred from port numbers when banners are unavailable.</li><li>HTTP checks inspect one HEAD response per endpoint; redirects are not followed.</li><li>Missing security headers are defense-in-depth observations, not proof of compromise.</li><li>TLS verification uses the local system&#x27;s trust store and clock.</li><li>Only common HTTP/TLS ports receive automatic protocol checks in &#x27;assess&#x27;.</li></ul></div>
+<p class="muted">Generated by ProbeQuill. Interpret findings in context and verify them manually.</p>
+</main></body></html>

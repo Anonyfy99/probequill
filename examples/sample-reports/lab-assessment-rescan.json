@@ -1,0 +1,959 @@
+{
+  "schema_version": 3,
+  "tool": "ProbeQuill",
+  "tool_version": "1.0.0",
+  "command": "assess",
+  "started_at": "2026-11-24T18:52:49+00:00",
+  "finished_at": "2026-11-24T18:52:57+00:00",
+  "duration_seconds": 7.571,
+  "status": "completed",
+  "scope": [
+    "127.0.0.1"
+  ],
+  "targets": [
+    "127.0.0.1"
+  ],
+  "config": {
+    "ports": "18080-18087",
+    "tcp_scan": true,
+    "full_ports": false,
+    "udp_ports": null,
+    "udp_all_probes": false,
+    "timeout": 1.0,
+    "retries": 1,
+    "workers": 16,
+    "rate": 200.0,
+    "discover": false,
+    "discovery_ports": "80,443,22,445,3389",
+    "only_responsive": false,
+    "services": true,
+    "web": true,
+    "tls": true,
+    "check_legacy_tls": true,
+    "follow_redirects": true,
+    "max_redirects": 5,
+    "max_response_bytes": 65536,
+    "show_closed": false,
+    "max_service_ports": 64
+  },
+  "hosts": [
+    {
+      "target": "127.0.0.1",
+      "address": "127.0.0.1",
+      "family": "ipv4",
+      "discovery": null,
+      "ports": [
+        {
+          "port": 18080,
+          "state": "open",
+          "reason": "TCP handshake completed (SYN-ACK)",
+          "protocol": "tcp",
+          "latency_ms": 0.49,
+          "attempts": 1
+        },
+        {
+          "port": 18081,
+          "state": "open",
+          "reason": "TCP handshake completed (SYN-ACK)",
+          "protocol": "tcp",
+          "latency_ms": 0.05,
+          "attempts": 1
+        },
+        {
+          "port": 18082,
+          "state": "open",
+          "reason": "TCP handshake completed (SYN-ACK)",
+          "protocol": "tcp",
+          "latency_ms": 0.05,
+          "attempts": 1
+        },
+        {
+          "port": 18083,
+          "state": "open",
+          "reason": "TCP handshake completed (SYN-ACK)",
+          "protocol": "tcp",
+          "latency_ms": 0.18,
+          "attempts": 1
+        },
+        {
+          "port": 18084,
+          "state": "open",
+          "reason": "TCP handshake completed (SYN-ACK)",
+          "protocol": "tcp",
+          "latency_ms": 0.42,
+          "attempts": 1
+        },
+        {
+          "port": 18085,
+          "state": "open",
+          "reason": "TCP handshake completed (SYN-ACK)",
+          "protocol": "tcp",
+          "latency_ms": 0.37,
+          "attempts": 1
+        },
+        {
+          "port": 18086,
+          "state": "closed",
+          "reason": "Connection refused (RST received)",
+          "protocol": "tcp",
+          "latency_ms": 0.48,
+          "attempts": 1
+        },
+        {
+          "port": 18087,
+          "state": "open",
+          "reason": "TCP handshake completed (SYN-ACK)",
+          "protocol": "tcp",
+          "latency_ms": 0.16,
+          "attempts": 1
+        }
+      ],
+      "udp": [],
+      "services": [
+        {
+          "port": 18080,
+          "service": "http",
+          "product": "ProbeQuill-Lab",
+          "version": "1.0",
+          "confidence": "high",
+          "method": "probe:http",
+          "evidence": "HTTP/1.0 200 OK; Server: ProbeQuill-Lab/1.0",
+          "protocol": "tcp",
+          "tls": false,
+          "banner": null,
+          "extra": {
+            "status": 200,
+            "server_header": "ProbeQuill-Lab/1.0"
+          }
+        },
+        {
+          "port": 18081,
+          "service": "http",
+          "product": "ProbeQuill-Lab",
+          "version": "1.0",
+          "confidence": "high",
+          "method": "probe:http",
+          "evidence": "HTTP/1.0 301 Moved Permanently; Server: ProbeQuill-Lab/1.0",
+          "protocol": "tcp",
+          "tls": false,
+          "banner": null,
+          "extra": {
+            "status": 301,
+            "server_header": "ProbeQuill-Lab/1.0"
+          }
+        },
+        {
+          "port": 18082,
+          "service": "https",
+          "product": "ProbeQuill-Lab",
+          "version": "1.0",
+          "confidence": "high",
+          "method": "probe:tls",
+          "evidence": "TLS (TLSv1.3) -> HTTP/1.0 200 OK; Server: ProbeQuill-Lab/1.0",
+          "protocol": "tcp",
+          "tls": true,
+          "banner": null,
+          "extra": {
+            "status": 200,
+            "server_header": "ProbeQuill-Lab/1.0",
+            "tls_version": "TLSv1.3"
+          }
+        },
+        {
+          "port": 18083,
+          "service": "http",
+          "product": "ProbeQuill-Lab",
+          "version": "1.0",
+          "confidence": "high",
+          "method": "probe:http",
+          "evidence": "HTTP/1.0 302 Found; Server: ProbeQuill-Lab/1.0",
+          "protocol": "tcp",
+          "tls": false,
+          "banner": null,
+          "extra": {
+            "status": 302,
+            "server_header": "ProbeQuill-Lab/1.0"
+          }
+        },
+        {
+          "port": 18084,
+          "service": "ssh",
+          "product": "OpenSSH",
+          "version": "9.6p1",
+          "confidence": "high",
+          "method": "greeting",
+          "evidence": "SSH-2.0-OpenSSH_9.6p1 ProbeQuill-Lab-Emulator",
+          "protocol": "tcp",
+          "tls": false,
+          "banner": "SSH-2.0-OpenSSH_9.6p1 ProbeQuill-Lab-Emulator.\\n",
+          "extra": {
+            "protocol_version": "2.0"
+          }
+        },
+        {
+          "port": 18085,
+          "service": "redis",
+          "product": "Redis",
+          "version": "7.2.4",
+          "confidence": "high",
+          "method": "probe:redis",
+          "evidence": "PING answered +PONG without authentication; INFO server reports redis_version:7.2.4",
+          "protocol": "tcp",
+          "tls": false,
+          "banner": null,
+          "extra": {
+            "auth_required": false
+          }
+        },
+        {
+          "port": 18087,
+          "service": "unknown",
+          "product": null,
+          "version": null,
+          "confidence": "low",
+          "method": "probes",
+          "evidence": "No greeting and no probe reply matched a known signature",
+          "protocol": "tcp",
+          "tls": false,
+          "banner": null,
+          "extra": {}
+        }
+      ],
+      "http": [
+        {
+          "port": 18080,
+          "scheme": "http",
+          "status": 200,
+          "headers": {
+            "server": "ProbeQuill-Lab/1.0",
+            "date": "Tue, 24 Nov 2026 18:52:57 GMT",
+            "content-type": "text/html; charset=utf-8",
+            "x-powered-by": "LabFramework/2.1",
+            "content-length": "153"
+          },
+          "cookies": [
+            {
+              "name": "lab_session",
+              "secure": false,
+              "httponly": false,
+              "samesite": null,
+              "domain": null,
+              "path": "/",
+              "persistent": false
+            }
+          ],
+          "redirect_present": false,
+          "error": null,
+          "url": "http://127.0.0.1:18080/",
+          "final_url": "http://127.0.0.1:18080/",
+          "reason": "OK",
+          "http_version": "HTTP/1.0",
+          "title": "Lab Intranet Portal",
+          "content_type": "text/html; charset=utf-8",
+          "body_bytes": 153,
+          "body_truncated": false,
+          "redirects": [],
+          "redirect_blocked": null,
+          "tls_verified": null,
+          "auth_schemes": [],
+          "final_status": 200,
+          "final_headers": {}
+        },
+        {
+          "port": 18081,
+          "scheme": "http",
+          "status": 301,
+          "headers": {
+            "server": "ProbeQuill-Lab/1.0",
+            "date": "Tue, 24 Nov 2026 18:52:57 GMT",
+            "location": "https://127.0.0.1:18082/",
+            "content-length": "0"
+          },
+          "cookies": [],
+          "redirect_present": true,
+          "error": null,
+          "url": "http://127.0.0.1:18081/",
+          "final_url": "https://127.0.0.1:18082/",
+          "reason": "Moved Permanently",
+          "http_version": "HTTP/1.0",
+          "title": null,
+          "content_type": null,
+          "body_bytes": 0,
+          "body_truncated": false,
+          "redirects": [
+            {
+              "url": "http://127.0.0.1:18081/",
+              "status": 301,
+              "location": "https://127.0.0.1:18082/",
+              "in_scope": true,
+              "note": null
+            }
+          ],
+          "redirect_blocked": null,
+          "tls_verified": null,
+          "auth_schemes": [],
+          "final_status": 200,
+          "final_headers": {
+            "server": "ProbeQuill-Lab/1.0",
+            "date": "Tue, 24 Nov 2026 18:52:57 GMT",
+            "content-type": "text/html; charset=utf-8",
+            "x-powered-by": "LabFramework/2.1",
+            "content-length": "153"
+          }
+        },
+        {
+          "port": 18082,
+          "scheme": "https",
+          "status": 200,
+          "headers": {
+            "server": "ProbeQuill-Lab/1.0",
+            "date": "Tue, 24 Nov 2026 18:52:57 GMT",
+            "content-type": "text/html; charset=utf-8",
+            "x-powered-by": "LabFramework/2.1",
+            "content-length": "153"
+          },
+          "cookies": [
+            {
+              "name": "lab_session",
+              "secure": false,
+              "httponly": true,
+              "samesite": "lax",
+              "domain": null,
+              "path": "/",
+              "persistent": false
+            }
+          ],
+          "redirect_present": false,
+          "error": null,
+          "url": "https://127.0.0.1:18082/",
+          "final_url": "https://127.0.0.1:18082/",
+          "reason": "OK",
+          "http_version": "HTTP/1.0",
+          "title": "Lab Intranet Portal",
+          "content_type": "text/html; charset=utf-8",
+          "body_bytes": 153,
+          "body_truncated": false,
+          "redirects": [],
+          "redirect_blocked": null,
+          "tls_verified": false,
+          "auth_schemes": [],
+          "final_status": 200,
+          "final_headers": {}
+        },
+        {
+          "port": 18083,
+          "scheme": "http",
+          "status": 302,
+          "headers": {
+            "server": "ProbeQuill-Lab/1.0",
+            "date": "Tue, 24 Nov 2026 18:52:57 GMT",
+            "location": "https://example.com/",
+            "content-length": "0"
+          },
+          "cookies": [],
+          "redirect_present": true,
+          "error": null,
+          "url": "http://127.0.0.1:18083/",
+          "final_url": "http://127.0.0.1:18083/",
+          "reason": "Found",
+          "http_version": "HTTP/1.0",
+          "title": null,
+          "content_type": null,
+          "body_bytes": 0,
+          "body_truncated": false,
+          "redirects": [
+            {
+              "url": "http://127.0.0.1:18083/",
+              "status": 302,
+              "location": "https://example.com/",
+              "in_scope": false,
+              "note": "Out of scope, not followed: Cannot resolve target 'example.com': Name or service not known"
+            }
+          ],
+          "redirect_blocked": "out-of-scope",
+          "tls_verified": null,
+          "auth_schemes": [],
+          "final_status": 302,
+          "final_headers": {}
+        }
+      ],
+      "tls": [
+        {
+          "port": 18082,
+          "verified": false,
+          "subject": "O=ProbeQuill Lab Emulator,CN=lab.probequill.test",
+          "issuer": "O=ProbeQuill Lab Emulator,CN=lab.probequill.test",
+          "san_dns": [
+            "lab.probequill.test"
+          ],
+          "expires_at": "2026-12-24T18:46:47+00:00",
+          "days_remaining": 29,
+          "protocol": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "error": "Certificate verification failed: self-signed certificate",
+          "chain_trusted": false,
+          "hostname_match": false,
+          "self_signed": true,
+          "san_ip": [],
+          "not_before": "2026-11-23T18:46:47+00:00",
+          "cipher_bits": 256,
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "signature_algorithm": "sha256",
+          "verify_error": "self-signed certificate",
+          "legacy_protocols": {
+            "TLSv1.0": "rejected",
+            "TLSv1.1": "rejected"
+          },
+          "server_name": "127.0.0.1"
+        }
+      ],
+      "tcp_ports_scanned": "18080-18087",
+      "udp_ports_scanned": "",
+      "closed_ports_omitted": 0,
+      "scanned": true,
+      "notes": []
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "PQ-HTTP-010-92e0e46f",
+      "rule_id": "PQ-HTTP-010",
+      "title": "Cookie set without the Secure attribute over HTTPS (lab_session)",
+      "category": "misconfiguration",
+      "severity": "medium",
+      "confidence": "high",
+      "asset": "127.0.0.1",
+      "port": 18082,
+      "protocol": "tcp",
+      "service": "https",
+      "description": "A cookie set over HTTPS lacks the Secure attribute.",
+      "evidence": "Set-Cookie 'lab_session' on https://127.0.0.1:18082/ lacks Secure",
+      "impact": "The browser will also send the cookie over plaintext HTTP, where it can be intercepted.",
+      "remediation": "Add the Secure attribute to every cookie set over HTTPS.",
+      "references": [
+        "https://www.rfc-editor.org/rfc/rfc6265",
+        "https://cwe.mitre.org/data/definitions/614.html"
+      ],
+      "detected_at": "2026-11-24T18:52:57+00:00",
+      "source": "probequill"
+    },
+    {
+      "finding_id": "PQ-TLS-003-2e65bb28",
+      "rule_id": "PQ-TLS-003",
+      "title": "TLS certificate does not match the host name",
+      "category": "misconfiguration",
+      "severity": "medium",
+      "confidence": "high",
+      "asset": "127.0.0.1",
+      "port": 18082,
+      "protocol": "tcp",
+      "service": "tls",
+      "description": "No subjectAltName (or CN, when SAN is absent) on the certificate matches the name used to connect.",
+      "evidence": "Connected as '127.0.0.1'; certificate names: lab.probequill.test",
+      "impact": "Clients cannot authenticate the server; users may be trained to ignore warnings.",
+      "remediation": "Issue a certificate whose SAN covers every name clients use.",
+      "references": [
+        "https://cwe.mitre.org/data/definitions/297.html"
+      ],
+      "detected_at": "2026-11-24T18:52:57+00:00",
+      "source": "probequill"
+    },
+    {
+      "finding_id": "PQ-SVC-003-2bc4b0e2",
+      "rule_id": "PQ-SVC-003",
+      "title": "Redis accepts commands without authentication",
+      "category": "misconfiguration",
+      "severity": "medium",
+      "confidence": "high",
+      "asset": "127.0.0.1",
+      "port": 18085,
+      "protocol": "tcp",
+      "service": "redis",
+      "description": "Redis answered PING with +PONG and returned INFO without credentials.",
+      "evidence": "PING answered +PONG without authentication; INFO server reports redis_version:7.2.4",
+      "impact": "Anyone who can reach the port can read and modify all data and, on many versions, abuse CONFIG to write files.",
+      "remediation": "Enable authentication (requirepass / ACL users), enable protected mode, and bind Redis to private interfaces only.",
+      "references": [
+        "https://redis.io/docs/latest/operate/oss_and_stack/management/security/",
+        "https://cwe.mitre.org/data/definitions/306.html"
+      ],
+      "detected_at": "2026-11-24T18:52:57+00:00",
+      "source": "probequill"
+    },
+    {
+      "finding_id": "PQ-HTTP-002-14544102",
+      "rule_id": "PQ-HTTP-002",
+      "title": "Content-Security-Policy not set on HTML page",
+      "category": "misconfiguration",
+      "severity": "low",
+      "confidence": "high",
+      "asset": "127.0.0.1",
+      "port": 18080,
+      "protocol": "tcp",
+      "service": "http",
+      "description": "A successful HTML response did not include a Content-Security-Policy header.",
+      "evidence": "http://127.0.0.1:18080/ -> 200 text/html; charset=utf-8; no Content-Security-Policy",
+      "impact": "No defence-in-depth against injected scripts. This is not, by itself, evidence of an XSS vulnerability.",
+      "remediation": "Deploy a Content-Security-Policy appropriate for the application (start with Content-Security-Policy-Report-Only).",
+      "references": [
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP",
+        "https://owasp.org/www-project-secure-headers/",
+        "https://cwe.mitre.org/data/definitions/693.html"
+      ],
+      "detected_at": "2026-11-24T18:52:57+00:00",
+      "source": "probequill"
+    },
+    {
+      "finding_id": "PQ-HTTP-003-a94dd842",
+      "rule_id": "PQ-HTTP-003",
+      "title": "X-Content-Type-Options: nosniff not set",
+      "category": "misconfiguration",
+      "severity": "low",
+      "confidence": "high",
+      "asset": "127.0.0.1",
+      "port": 18080,
+      "protocol": "tcp",
+      "service": "http",
+      "description": "The response did not include X-Content-Type-Options: nosniff.",
+      "evidence": "http://127.0.0.1:18080/ -> 200; X-Content-Type-Options: absent",
+      "impact": "Browsers may MIME-sniff responses into executable content types.",
+      "remediation": "Send X-Content-Type-Options: nosniff on all responses.",
+      "references": [
+        "https://owasp.org/www-project-secure-headers/",
+        "https://cwe.mitre.org/data/definitions/693.html"
+      ],
+      "detected_at": "2026-11-24T18:52:57+00:00",
+      "source": "probequill"
+    },
+    {
+      "finding_id": "PQ-HTTP-005-b458ffac",
+      "rule_id": "PQ-HTTP-005",
+      "title": "No clickjacking protection on HTML page",
+      "category": "misconfiguration",
+      "severity": "low",
+      "confidence": "high",
+      "asset": "127.0.0.1",
+      "port": 18080,
+      "protocol": "tcp",
+      "service": "http",
+      "description": "Neither X-Frame-Options nor a CSP frame-ancestors directive was observed.",
+      "evidence": "http://127.0.0.1:18080/: no X-Frame-Options and no CSP frame-ancestors",
+      "impact": "The page can be framed by other sites, enabling clickjacking if it has sensitive actions.",
+      "remediation": "Send Content-Security-Policy: frame-ancestors 'self' (or X-Frame-Options: DENY).",
+      "references": [
+        "https://owasp.org/www-project-secure-headers/",
+        "https://cwe.mitre.org/data/definitions/1021.html"
+      ],
+      "detected_at": "2026-11-24T18:52:57+00:00",
+      "source": "probequill"
+    },
+    {
+      "finding_id": "PQ-HTTP-011-aeb60d94",
+      "rule_id": "PQ-HTTP-011",
+      "title": "Cookie set without the HttpOnly attribute (lab_session)",
+      "category": "potential",
+      "severity": "low",
+      "confidence": "medium",
+      "asset": "127.0.0.1",
+      "port": 18080,
+      "protocol": "tcp",
+      "service": "http",
+      "description": "A cookie lacks HttpOnly, so JavaScript can read it.",
+      "evidence": "Set-Cookie 'lab_session' on http://127.0.0.1:18080/ lacks HttpOnly",
+      "impact": "If the cookie carries a session token, an XSS flaw could steal it. Some cookies are intentionally script-readable (e.g., CSRF tokens) — validate its purpose.",
+      "remediation": "Set HttpOnly on session and authentication cookies.",
+      "references": [
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies",
+        "https://cwe.mitre.org/data/definitions/1004.html"
+      ],
+      "detected_at": "2026-11-24T18:52:57+00:00",
+      "source": "probequill"
+    },
+    {
+      "finding_id": "PQ-HTTP-020-23ce1635",
+      "rule_id": "PQ-HTTP-020",
+      "title": "Plaintext HTTP does not redirect to HTTPS",
+      "category": "misconfiguration",
+      "severity": "low",
+      "confidence": "high",
+      "asset": "127.0.0.1",
+      "port": 18080,
+      "protocol": "tcp",
+      "service": "http",
+      "description": "The HTTP endpoint served content directly although HTTPS is available on the same host.",
+      "evidence": "http://127.0.0.1:18080/ -> 200 without redirect; HTTPS seen on port(s) [18082]",
+      "impact": "Users and links that start on http:// stay on an unencrypted connection.",
+      "remediation": "Redirect all plaintext HTTP requests to the HTTPS site with a 301/308.",
+      "references": [
+        "https://cwe.mitre.org/data/definitions/319.html",
+        "https://www.rfc-editor.org/rfc/rfc6797"
+      ],
+      "detected_at": "2026-11-24T18:52:57+00:00",
+      "source": "probequill"
+    },
+    {
+      "finding_id": "PQ-HTTP-001-08a9e08a",
+      "rule_id": "PQ-HTTP-001",
+      "title": "HSTS header not set on HTTPS response",
+      "category": "misconfiguration",
+      "severity": "low",
+      "confidence": "high",
+      "asset": "127.0.0.1",
+      "port": 18082,
+      "protocol": "tcp",
+      "service": "https",
+      "description": "The HTTPS response did not include Strict-Transport-Security.",
+      "evidence": "https://127.0.0.1:18082/ -> 200; no Strict-Transport-Security header",
+      "impact": "Browsers may be downgraded to HTTP on first visit or via SSL-stripping on hostile networks.",
+      "remediation": "Send Strict-Transport-Security: max-age=31536000 (and includeSubDomains when every subdomain supports HTTPS).",
+      "references": [
+        "https://www.rfc-editor.org/rfc/rfc6797",
+        "https://owasp.org/www-project-secure-headers/"
+      ],
+      "detected_at": "2026-11-24T18:52:57+00:00",
+      "source": "probequill"
+    },
+    {
+      "finding_id": "PQ-HTTP-002-2bbebf19",
+      "rule_id": "PQ-HTTP-002",
+      "title": "Content-Security-Policy not set on HTML page",
+      "category": "misconfiguration",
+      "severity": "low",
+      "confidence": "high",
+      "asset": "127.0.0.1",
+      "port": 18082,
+      "protocol": "tcp",
+      "service": "https",
+      "description": "A successful HTML response did not include a Content-Security-Policy header.",
+      "evidence": "https://127.0.0.1:18082/ -> 200 text/html; charset=utf-8; no Content-Security-Policy",
+      "impact": "No defence-in-depth against injected scripts. This is not, by itself, evidence of an XSS vulnerability.",
+      "remediation": "Deploy a Content-Security-Policy appropriate for the application (start with Content-Security-Policy-Report-Only).",
+      "references": [
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP",
+        "https://owasp.org/www-project-secure-headers/",
+        "https://cwe.mitre.org/data/definitions/693.html"
+      ],
+      "detected_at": "2026-11-24T18:52:57+00:00",
+      "source": "probequill"
+    },
+    {
+      "finding_id": "PQ-HTTP-003-39f5083e",
+      "rule_id": "PQ-HTTP-003",
+      "title": "X-Content-Type-Options: nosniff not set",
+      "category": "misconfiguration",
+      "severity": "low",
+      "confidence": "high",
+      "asset": "127.0.0.1",
+      "port": 18082,
+      "protocol": "tcp",
+      "service": "https",
+      "description": "The response did not include X-Content-Type-Options: nosniff.",
+      "evidence": "https://127.0.0.1:18082/ -> 200; X-Content-Type-Options: absent",
+      "impact": "Browsers may MIME-sniff responses into executable content types.",
+      "remediation": "Send X-Content-Type-Options: nosniff on all responses.",
+      "references": [
+        "https://owasp.org/www-project-secure-headers/",
+        "https://cwe.mitre.org/data/definitions/693.html"
+      ],
+      "detected_at": "2026-11-24T18:52:57+00:00",
+      "source": "probequill"
+    },
+    {
+      "finding_id": "PQ-HTTP-005-54f52ff4",
+      "rule_id": "PQ-HTTP-005",
+      "title": "No clickjacking protection on HTML page",
+      "category": "misconfiguration",
+      "severity": "low",
+      "confidence": "high",
+      "asset": "127.0.0.1",
+      "port": 18082,
+      "protocol": "tcp",
+      "service": "https",
+      "description": "Neither X-Frame-Options nor a CSP frame-ancestors directive was observed.",
+      "evidence": "https://127.0.0.1:18082/: no X-Frame-Options and no CSP frame-ancestors",
+      "impact": "The page can be framed by other sites, enabling clickjacking if it has sensitive actions.",
+      "remediation": "Send Content-Security-Policy: frame-ancestors 'self' (or X-Frame-Options: DENY).",
+      "references": [
+        "https://owasp.org/www-project-secure-headers/",
+        "https://cwe.mitre.org/data/definitions/1021.html"
+      ],
+      "detected_at": "2026-11-24T18:52:57+00:00",
+      "source": "probequill"
+    },
+    {
+      "finding_id": "PQ-TLS-002-75e792fe",
+      "rule_id": "PQ-TLS-002",
+      "title": "TLS certificate expires soon",
+      "category": "informational",
+      "severity": "low",
+      "confidence": "high",
+      "asset": "127.0.0.1",
+      "port": 18082,
+      "protocol": "tcp",
+      "service": "tls",
+      "description": "The certificate expires within 30 days.",
+      "evidence": "notAfter 2026-12-24T18:46:47+00:00 (29 days remaining)",
+      "impact": "If renewal fails, clients will reject the service.",
+      "remediation": "Renew ahead of expiry and monitor certificate lifetimes.",
+      "references": [],
+      "detected_at": "2026-11-24T18:52:57+00:00",
+      "source": "probequill"
+    },
+    {
+      "finding_id": "PQ-TLS-004-5f28e510",
+      "rule_id": "PQ-TLS-004",
+      "title": "TLS certificate is not trusted",
+      "category": "misconfiguration",
+      "severity": "low",
+      "confidence": "high",
+      "asset": "127.0.0.1",
+      "port": 18082,
+      "protocol": "tcp",
+      "service": "tls",
+      "description": "The certificate chain did not validate against the local trust store.",
+      "evidence": "Verification error: self-signed certificate; issuer O=ProbeQuill Lab Emulator,CN=lab.probequill.test (self-signed certificate)",
+      "impact": "Clients cannot authenticate the server, enabling man-in-the-middle attacks if users accept the warning.",
+      "remediation": "Use a certificate from a trusted CA (public or your internal PKI distributed to clients) and serve the full chain.",
+      "references": [
+        "https://cwe.mitre.org/data/definitions/295.html"
+      ],
+      "detected_at": "2026-11-24T18:52:57+00:00",
+      "source": "probequill"
+    },
+    {
+      "finding_id": "PQ-HTTP-004-9056318b",
+      "rule_id": "PQ-HTTP-004",
+      "title": "Referrer-Policy not set",
+      "category": "informational",
+      "severity": "informational",
+      "confidence": "high",
+      "asset": "127.0.0.1",
+      "port": 18080,
+      "protocol": "tcp",
+      "service": "http",
+      "description": "The HTML response did not set Referrer-Policy.",
+      "evidence": "http://127.0.0.1:18080/: no Referrer-Policy",
+      "impact": "Browser defaults apply (modern browsers default to strict-origin-when-cross-origin).",
+      "remediation": "Set an explicit Referrer-Policy such as strict-origin-when-cross-origin.",
+      "references": [
+        "https://owasp.org/www-project-secure-headers/"
+      ],
+      "detected_at": "2026-11-24T18:52:57+00:00",
+      "source": "probequill"
+    },
+    {
+      "finding_id": "PQ-HTTP-012-2628c26b",
+      "rule_id": "PQ-HTTP-012",
+      "title": "Cookie without an explicit SameSite attribute (lab_session)",
+      "category": "informational",
+      "severity": "informational",
+      "confidence": "high",
+      "asset": "127.0.0.1",
+      "port": 18080,
+      "protocol": "tcp",
+      "service": "http",
+      "description": "No SameSite attribute was set; browser defaults (usually Lax) apply.",
+      "evidence": "Set-Cookie 'lab_session' on http://127.0.0.1:18080/ has no SameSite",
+      "impact": "Cross-site request behaviour depends on the browser.",
+      "remediation": "Set SameSite=Lax or Strict explicitly (None requires Secure).",
+      "references": [
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies"
+      ],
+      "detected_at": "2026-11-24T18:52:57+00:00",
+      "source": "probequill"
+    },
+    {
+      "finding_id": "PQ-HTTP-030-0c0109c1",
+      "rule_id": "PQ-HTTP-030",
+      "title": "Web server discloses software version",
+      "category": "informational",
+      "severity": "informational",
+      "confidence": "high",
+      "asset": "127.0.0.1",
+      "port": 18080,
+      "protocol": "tcp",
+      "service": "http",
+      "description": "The Server or X-Powered-By header includes a version number.",
+      "evidence": "server: ProbeQuill-Lab/1.0; x-powered-by: LabFramework/2.1",
+      "impact": "Version strings help attackers choose exploits. Disclosure alone is not a vulnerability.",
+      "remediation": "Suppress or genericise version tokens (e.g., nginx server_tokens off).",
+      "references": [
+        "https://cwe.mitre.org/data/definitions/200.html"
+      ],
+      "detected_at": "2026-11-24T18:52:57+00:00",
+      "source": "probequill"
+    },
+    {
+      "finding_id": "PQ-HTTP-030-894a0d98",
+      "rule_id": "PQ-HTTP-030",
+      "title": "Web server discloses software version",
+      "category": "informational",
+      "severity": "informational",
+      "confidence": "high",
+      "asset": "127.0.0.1",
+      "port": 18081,
+      "protocol": "tcp",
+      "service": "http",
+      "description": "The Server or X-Powered-By header includes a version number.",
+      "evidence": "server: ProbeQuill-Lab/1.0",
+      "impact": "Version strings help attackers choose exploits. Disclosure alone is not a vulnerability.",
+      "remediation": "Suppress or genericise version tokens (e.g., nginx server_tokens off).",
+      "references": [
+        "https://cwe.mitre.org/data/definitions/200.html"
+      ],
+      "detected_at": "2026-11-24T18:52:57+00:00",
+      "source": "probequill"
+    },
+    {
+      "finding_id": "PQ-HTTP-004-e1f55463",
+      "rule_id": "PQ-HTTP-004",
+      "title": "Referrer-Policy not set",
+      "category": "informational",
+      "severity": "informational",
+      "confidence": "high",
+      "asset": "127.0.0.1",
+      "port": 18082,
+      "protocol": "tcp",
+      "service": "https",
+      "description": "The HTML response did not set Referrer-Policy.",
+      "evidence": "https://127.0.0.1:18082/: no Referrer-Policy",
+      "impact": "Browser defaults apply (modern browsers default to strict-origin-when-cross-origin).",
+      "remediation": "Set an explicit Referrer-Policy such as strict-origin-when-cross-origin.",
+      "references": [
+        "https://owasp.org/www-project-secure-headers/"
+      ],
+      "detected_at": "2026-11-24T18:52:57+00:00",
+      "source": "probequill"
+    },
+    {
+      "finding_id": "PQ-HTTP-030-7779a0d8",
+      "rule_id": "PQ-HTTP-030",
+      "title": "Web server discloses software version",
+      "category": "informational",
+      "severity": "informational",
+      "confidence": "high",
+      "asset": "127.0.0.1",
+      "port": 18082,
+      "protocol": "tcp",
+      "service": "https",
+      "description": "The Server or X-Powered-By header includes a version number.",
+      "evidence": "server: ProbeQuill-Lab/1.0; x-powered-by: LabFramework/2.1",
+      "impact": "Version strings help attackers choose exploits. Disclosure alone is not a vulnerability.",
+      "remediation": "Suppress or genericise version tokens (e.g., nginx server_tokens off).",
+      "references": [
+        "https://cwe.mitre.org/data/definitions/200.html"
+      ],
+      "detected_at": "2026-11-24T18:52:57+00:00",
+      "source": "probequill"
+    },
+    {
+      "finding_id": "PQ-HTTP-023-557831da",
+      "rule_id": "PQ-HTTP-023",
+      "title": "Redirect leads outside the authorized scope",
+      "category": "informational",
+      "severity": "informational",
+      "confidence": "high",
+      "asset": "127.0.0.1",
+      "port": 18083,
+      "protocol": "tcp",
+      "service": "http",
+      "description": "A redirect pointed to a host outside the allowlist; it was not followed.",
+      "evidence": "http://127.0.0.1:18083/ redirects to https://example.com/",
+      "impact": "Part of the application lives on hosts that were not assessed.",
+      "remediation": "Add the destination to the scope if you are authorized to test it.",
+      "references": [],
+      "detected_at": "2026-11-24T18:52:57+00:00",
+      "source": "probequill"
+    },
+    {
+      "finding_id": "PQ-HTTP-030-c69e70ee",
+      "rule_id": "PQ-HTTP-030",
+      "title": "Web server discloses software version",
+      "category": "informational",
+      "severity": "informational",
+      "confidence": "high",
+      "asset": "127.0.0.1",
+      "port": 18083,
+      "protocol": "tcp",
+      "service": "http",
+      "description": "The Server or X-Powered-By header includes a version number.",
+      "evidence": "server: ProbeQuill-Lab/1.0",
+      "impact": "Version strings help attackers choose exploits. Disclosure alone is not a vulnerability.",
+      "remediation": "Suppress or genericise version tokens (e.g., nginx server_tokens off).",
+      "references": [
+        "https://cwe.mitre.org/data/definitions/200.html"
+      ],
+      "detected_at": "2026-11-24T18:52:57+00:00",
+      "source": "probequill"
+    },
+    {
+      "finding_id": "PQ-SVC-005-3ad9831b",
+      "rule_id": "PQ-SVC-005",
+      "title": "Service discloses software version (OpenSSH 9.6p1)",
+      "category": "informational",
+      "severity": "informational",
+      "confidence": "high",
+      "asset": "127.0.0.1",
+      "port": 18084,
+      "protocol": "tcp",
+      "service": "ssh",
+      "description": "The service banner or protocol response includes a product version.",
+      "evidence": "OpenSSH 9.6p1 — from greeting: SSH-2.0-OpenSSH_9.6p1 ProbeQuill-Lab-Emulator",
+      "impact": "Version strings speed up attacker reconnaissance. ProbeQuill does not claim the version is vulnerable; check vendor advisories manually.",
+      "remediation": "Reduce banner detail where the software allows it, and keep the software patched.",
+      "references": [
+        "https://cwe.mitre.org/data/definitions/200.html"
+      ],
+      "detected_at": "2026-11-24T18:52:57+00:00",
+      "source": "probequill"
+    },
+    {
+      "finding_id": "PQ-SVC-005-9f997096",
+      "rule_id": "PQ-SVC-005",
+      "title": "Service discloses software version (Redis 7.2.4)",
+      "category": "informational",
+      "severity": "informational",
+      "confidence": "high",
+      "asset": "127.0.0.1",
+      "port": 18085,
+      "protocol": "tcp",
+      "service": "redis",
+      "description": "The service banner or protocol response includes a product version.",
+      "evidence": "Redis 7.2.4 — from probe:redis: PING answered +PONG without authentication; INFO server reports redis_version:7.2.4",
+      "impact": "Version strings speed up attacker reconnaissance. ProbeQuill does not claim the version is vulnerable; check vendor advisories manually.",
+      "remediation": "Reduce banner detail where the software allows it, and keep the software patched.",
+      "references": [
+        "https://cwe.mitre.org/data/definitions/200.html"
+      ],
+      "detected_at": "2026-11-24T18:52:57+00:00",
+      "source": "probequill"
+    }
+  ],
+  "stats": {
+    "tcp_attempts": 8,
+    "tcp_open": 7,
+    "tcp_closed": 1,
+    "tcp_unknown": 0,
+    "tcp_timeouts": 0,
+    "tcp_retries": 0,
+    "udp_probes": 0,
+    "service_probes": 14,
+    "http_requests": 7,
+    "tls_handshakes": 4,
+    "tcp_scan_seconds": 0.003,
+    "duration_seconds": 7.571,
+    "attempts_per_second": 2666.7
+  },
+  "limitations": [
+    "TCP connect scanning: open ports complete a full handshake and may be logged by the target.",
+    "'unknown' TCP state means no conclusive answer (timeout/unreachable); it may be filtered.",
+    "Findings are configuration observations backed by evidence; they are not exploitation results. ProbeQuill does not correlate versions with CVEs.",
+    "Results reflect one point in time from one network vantage point.",
+    "Service identification is limited to 64 open ports per host and a small set of protocols; unidentified services are reported as 'unknown' rather than guessed from the port number.",
+    "TLS trust is evaluated against this machine's CA store and clock. Legacy TLS 1.0/1.1 tests depend on the local OpenSSL build; 'untested' means the client could not offer that version.",
+    "HTTP checks fetch only the requested path (default '/'), following at most 5 in-scope redirects; no crawling or fuzzing."
+  ],
+  "run_id": "bb78a25e72c0",
+  "synthetic": false
+}

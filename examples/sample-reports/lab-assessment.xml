@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<probequill schema_version="3" tool_version="1.0.0" command="assess" run_id="e4bdc59ce2b9" started_at="2026-11-24T18:52:44+00:00" finished_at="2026-11-24T18:52:46+00:00" status="completed" synthetic="false">
+  <scope>
+    <allow>127.0.0.1</allow>
+  </scope>
+  <host target="127.0.0.1" address="127.0.0.1" family="ipv4">
+    <port protocol="tcp" number="18080" state="open" reason="TCP handshake completed (SYN-ACK)">
+      <service service="http" product="ProbeQuill-Lab" version="1.0" confidence="high" method="probe:http" tls="False" />
+    </port>
+    <port protocol="tcp" number="18081" state="open" reason="TCP handshake completed (SYN-ACK)">
+      <service service="http" product="ProbeQuill-Lab" version="1.0" confidence="high" method="probe:http" tls="False" />
+    </port>
+    <port protocol="tcp" number="18082" state="open" reason="TCP handshake completed (SYN-ACK)">
+      <service service="https" product="ProbeQuill-Lab" version="1.0" confidence="high" method="probe:tls" tls="True" />
+    </port>
+    <port protocol="tcp" number="18083" state="open" reason="TCP handshake completed (SYN-ACK)">
+      <service service="http" product="ProbeQuill-Lab" version="1.0" confidence="high" method="probe:http" tls="False" />
+    </port>
+    <port protocol="tcp" number="18084" state="open" reason="TCP handshake completed (SYN-ACK)">
+      <service service="ssh" product="OpenSSH" version="9.6p1" confidence="high" method="greeting" tls="False" />
+    </port>
+    <port protocol="tcp" number="18085" state="open" reason="TCP handshake completed (SYN-ACK)">
+      <service service="redis" product="Redis" version="7.2.4" confidence="high" method="probe:redis" tls="False" />
+    </port>
+    <port protocol="udp" number="18086" state="open" reason="Valid protocol response received" />
+  </host>
+  <findings>
+    <finding finding_id="PQ-HTTP-010-92e0e46f" rule_id="PQ-HTTP-010" severity="medium" category="misconfiguration" confidence="high" asset="127.0.0.1" port="18082">
+      <title>Cookie set without the Secure attribute over HTTPS (lab_session)</title>
+      <description>A cookie set over HTTPS lacks the Secure attribute.</description>
+      <evidence>Set-Cookie 'lab_session' on https://127.0.0.1:18082/ lacks Secure</evidence>
+      <impact>The browser will also send the cookie over plaintext HTTP, where it can be intercepted.</impact>
+      <remediation>Add the Secure attribute to every cookie set over HTTPS.</remediation>
+    </finding>
+    <finding finding_id="PQ-TLS-003-2e65bb28" rule_id="PQ-TLS-003" severity="medium" category="misconfiguration" confidence="high" asset="127.0.0.1" port="18082">
+      <title>TLS certificate does not match the host name</title>
+      <description>No subjectAltName (or CN, when SAN is absent) on the certificate matches the name used to connect.</description>
+      <evidence>Connected as '127.0.0.1'; certificate names: lab.probequill.test</evidence>
+      <impact>Clients cannot authenticate the server; users may be trained to ignore warnings.</impact>
+      <remediation>Issue a certificate whose SAN covers every name clients use.</remediation>
+    </finding>
+    <finding finding_id="PQ-SVC-003-2bc4b0e2" rule_id="PQ-SVC-003" severity="medium" category="misconfiguration" confidence="high" asset="127.0.0.1" port="18085">
+      <title>Redis accepts commands without authentication</title>
+      <description>Redis answered PING with +PONG and returned INFO without credentials.</description>
+      <evidence>PING answered +PONG without authentication; INFO server reports redis_version:7.2.4</evidence>
+      <impact>Anyone who can reach the port can read and modify all data and, on many versions, abuse CONFIG to write files.</impact>
+      <remediation>Enable authentication (requirepass / ACL users), enable protected mode, and bind Redis to private interfaces only.</remediation>
+    </finding>
+    <finding finding_id="PQ-HTTP-002-14544102" rule_id="PQ-HTTP-002" severity="low" category="misconfiguration" confidence="high" asset="127.0.0.1" port="18080">
+      <title>Content-Security-Policy not set on HTML page</title>
+      <description>A successful HTML response did not include a Content-Security-Policy header.</description>
+      <evidence>http://127.0.0.1:18080/ -&gt; 200 text/html; charset=utf-8; no Content-Security-Policy</evidence>
+      <impact>No defence-in-depth against injected scripts. This is not, by itself, evidence of an XSS vulnerability.</impact>
+      <remediation>Deploy a Content-Security-Policy appropriate for the application (start with Content-Security-Policy-Report-Only).</remediation>
+    </finding>
+    <finding finding_id="PQ-HTTP-003-a94dd842" rule_id="PQ-HTTP-003" severity="low" category="misconfiguration" confidence="high" asset="127.0.0.1" port="18080">
+      <title>X-Content-Type-Options: nosniff not set</title>
+      <description>The response did not include X-Content-Type-Options: nosniff.</description>
+      <evidence>http://127.0.0.1:18080/ -&gt; 200; X-Content-Type-Options: absent</evidence>
+      <impact>Browsers may MIME-sniff responses into executable content types.</impact>
+      <remediation>Send X-Content-Type-Options: nosniff on all responses.</remediation>
+    </finding>
+    <finding finding_id="PQ-HTTP-005-b458ffac" rule_id="PQ-HTTP-005" severity="low" category="misconfiguration" confidence="high" asset="127.0.0.1" port="18080">
+      <title>No clickjacking protection on HTML page</title>
+      <description>Neither X-Frame-Options nor a CSP frame-ancestors directive was observed.</description>
+      <evidence>http://127.0.0.1:18080/: no X-Frame-Options and no CSP frame-ancestors</evidence>
+      <impact>The page can be framed by other sites, enabling clickjacking if it has sensitive actions.</impact>
+      <remediation>Send Content-Security-Policy: frame-ancestors 'self' (or X-Frame-Options: DENY).</remediation>
+    </finding>
+    <finding finding_id="PQ-HTTP-011-aeb60d94" rule_id="PQ-HTTP-011" severity="low" category="potential" confidence="medium" asset="127.0.0.1" port="18080">
+      <title>Cookie set without the HttpOnly attribute (lab_session)</title>
+      <description>A cookie lacks HttpOnly, so JavaScript can read it.</description>
+      <evidence>Set-Cookie 'lab_session' on http://127.0.0.1:18080/ lacks HttpOnly</evidence>
+      <impact>If the cookie carries a session token, an XSS flaw could steal it. Some cookies are intentionally script-readable (e.g., CSRF tokens) — validate its purpose.</impact>
+      <remediation>Set HttpOnly on session and authentication cookies.</remediation>
+    </finding>
+    <finding finding_id="PQ-HTTP-020-23ce1635" rule_id="PQ-HTTP-020" severity="low" category="misconfiguration" confidence="high" asset="127.0.0.1" port="18080">
+      <title>Plaintext HTTP does not redirect to HTTPS</title>
+      <description>The HTTP endpoint served content directly although HTTPS is available on the same host.</description>
+      <evidence>http://127.0.0.1:18080/ -&gt; 200 without redirect; HTTPS seen on port(s) [18082]</evidence>
+      <impact>Users and links that start on http:// stay on an unencrypted connection.</impact>
+      <remediation>Redirect all plaintext HTTP requests to the HTTPS site with a 301/308.</remediation>
+    </finding>
+    <finding finding_id="PQ-HTTP-001-08a9e08a" rule_id="PQ-HTTP-001" severity="low" category="misconfiguration" confidence="high" asset="127.0.0.1" port="18082">
+      <title>HSTS header not set on HTTPS response</title>
+      <description>The HTTPS response did not include Strict-Transport-Security.</description>
+      <evidence>https://127.0.0.1:18082/ -&gt; 200; no Strict-Transport-Security header</evidence>
+      <impact>Browsers may be downgraded to HTTP on first visit or via SSL-stripping on hostile networks.</impact>
+      <remediation>Send Strict-Transport-Security: max-age=31536000 (and includeSubDomains when every subdomain supports HTTPS).</remediation>
+    </finding>
+    <finding finding_id="PQ-HTTP-002-2bbebf19" rule_id="PQ-HTTP-002" severity="low" category="misconfiguration" confidence="high" asset="127.0.0.1" port="18082">
+      <title>Content-Security-Policy not set on HTML page</title>
+      <description>A successful HTML response did not include a Content-Security-Policy header.</description>
+      <evidence>https://127.0.0.1:18082/ -&gt; 200 text/html; charset=utf-8; no Content-Security-Policy</evidence>
+      <impact>No defence-in-depth against injected scripts. This is not, by itself, evidence of an XSS vulnerability.</impact>
+      <remediation>Deploy a Content-Security-Policy appropriate for the application (start with Content-Security-Policy-Report-Only).</remediation>
+    </finding>
+    <finding finding_id="PQ-HTTP-003-39f5083e" rule_id="PQ-HTTP-003" severity="low" category="misconfiguration" confidence="high" asset="127.0.0.1" port="18082">
+      <title>X-Content-Type-Options: nosniff not set</title>
+      <description>The response did not include X-Content-Type-Options: nosniff.</description>
+      <evidence>https://127.0.0.1:18082/ -&gt; 200; X-Content-Type-Options: absent</evidence>
+      <impact>Browsers may MIME-sniff responses into executable content types.</impact>
+      <remediation>Send X-Content-Type-Options: nosniff on all responses.</remediation>
+    </finding>
+    <finding finding_id="PQ-HTTP-005-54f52ff4" rule_id="PQ-HTTP-005" severity="low" category="misconfiguration" confidence="high" asset="127.0.0.1" port="18082">
+      <title>No clickjacking protection on HTML page</title>
+      <description>Neither X-Frame-Options nor a CSP frame-ancestors directive was observed.</description>
+      <evidence>https://127.0.0.1:18082/: no X-Frame-Options and no CSP frame-ancestors</evidence>
+      <impact>The page can be framed by other sites, enabling clickjacking if it has sensitive actions.</impact>
+      <remediation>Send Content-Security-Policy: frame-ancestors 'self' (or X-Frame-Options: DENY).</remediation>
+    </finding>
+    <finding finding_id="PQ-TLS-002-75e792fe" rule_id="PQ-TLS-002" severity="low" category="informational" confidence="high" asset="127.0.0.1" port="18082">
+      <title>TLS certificate expires soon</title>
+      <description>The certificate expires within 30 days.</description>
+      <evidence>notAfter 2026-12-24T18:46:47+00:00 (29 days remaining)</evidence>
+      <impact>If renewal fails, clients will reject the service.</impact>
+      <remediation>Renew ahead of expiry and monitor certificate lifetimes.</remediation>
+    </finding>
+    <finding finding_id="PQ-TLS-004-5f28e510" rule_id="PQ-TLS-004" severity="low" category="misconfiguration" confidence="high" asset="127.0.0.1" port="18082">
+      <title>TLS certificate is not trusted</title>
+      <description>The certificate chain did not validate against the local trust store.</description>
+      <evidence>Verification error: self-signed certificate; issuer O=ProbeQuill Lab Emulator,CN=lab.probequill.test (self-signed certificate)</evidence>
+      <impact>Clients cannot authenticate the server, enabling man-in-the-middle attacks if users accept the warning.</impact>
+      <remediation>Use a certificate from a trusted CA (public or your internal PKI distributed to clients) and serve the full chain.</remediation>
+    </finding>
+    <finding finding_id="PQ-HTTP-004-9056318b" rule_id="PQ-HTTP-004" severity="informational" category="informational" confidence="high" asset="127.0.0.1" port="18080">
+      <title>Referrer-Policy not set</title>
+      <description>The HTML response did not set Referrer-Policy.</description>
+      <evidence>http://127.0.0.1:18080/: no Referrer-Policy</evidence>
+      <impact>Browser defaults apply (modern browsers default to strict-origin-when-cross-origin).</impact>
+      <remediation>Set an explicit Referrer-Policy such as strict-origin-when-cross-origin.</remediation>
+    </finding>
+    <finding finding_id="PQ-HTTP-012-2628c26b" rule_id="PQ-HTTP-012" severity="informational" category="informational" confidence="high" asset="127.0.0.1" port="18080">
+      <title>Cookie without an explicit SameSite attribute (lab_session)</title>
+      <description>No SameSite attribute was set; browser defaults (usually Lax) apply.</description>
+      <evidence>Set-Cookie 'lab_session' on http://127.0.0.1:18080/ has no SameSite</evidence>
+      <impact>Cross-site request behaviour depends on the browser.</impact>
+      <remediation>Set SameSite=Lax or Strict explicitly (None requires Secure).</remediation>
+    </finding>
+    <finding finding_id="PQ-HTTP-030-0c0109c1" rule_id="PQ-HTTP-030" severity="informational" category="informational" confidence="high" asset="127.0.0.1" port="18080">
+      <title>Web server discloses software version</title>
+      <description>The Server or X-Powered-By header includes a version number.</description>
+      <evidence>server: ProbeQuill-Lab/1.0; x-powered-by: LabFramework/2.1</evidence>
+      <impact>Version strings help attackers choose exploits. Disclosure alone is not a vulnerability.</impact>
+      <remediation>Suppress or genericise version tokens (e.g., nginx server_tokens off).</remediation>
+    </finding>
+    <finding finding_id="PQ-HTTP-030-894a0d98" rule_id="PQ-HTTP-030" severity="informational" category="informational" confidence="high" asset="127.0.0.1" port="18081">
+      <title>Web server discloses software version</title>
+      <description>The Server or X-Powered-By header includes a version number.</description>
+      <evidence>server: ProbeQuill-Lab/1.0</evidence>
+      <impact>Version strings help attackers choose exploits. Disclosure alone is not a vulnerability.</impact>
+      <remediation>Suppress or genericise version tokens (e.g., nginx server_tokens off).</remediation>
+    </finding>
+    <finding finding_id="PQ-HTTP-004-e1f55463" rule_id="PQ-HTTP-004" severity="informational" category="informational" confidence="high" asset="127.0.0.1" port="18082">
+      <title>Referrer-Policy not set</title>
+      <description>The HTML response did not set Referrer-Policy.</description>
+      <evidence>https://127.0.0.1:18082/: no Referrer-Policy</evidence>
+      <impact>Browser defaults apply (modern browsers default to strict-origin-when-cross-origin).</impact>
+      <remediation>Set an explicit Referrer-Policy such as strict-origin-when-cross-origin.</remediation>
+    </finding>
+    <finding finding_id="PQ-HTTP-030-7779a0d8" rule_id="PQ-HTTP-030" severity="informational" category="informational" confidence="high" asset="127.0.0.1" port="18082">
+      <title>Web server discloses software version</title>
+      <description>The Server or X-Powered-By header includes a version number.</description>
+      <evidence>server: ProbeQuill-Lab/1.0; x-powered-by: LabFramework/2.1</evidence>
+      <impact>Version strings help attackers choose exploits. Disclosure alone is not a vulnerability.</impact>
+      <remediation>Suppress or genericise version tokens (e.g., nginx server_tokens off).</remediation>
+    </finding>
+    <finding finding_id="PQ-HTTP-023-557831da" rule_id="PQ-HTTP-023" severity="informational" category="informational" confidence="high" asset="127.0.0.1" port="18083">
+      <title>Redirect leads outside the authorized scope</title>
+      <description>A redirect pointed to a host outside the allowlist; it was not followed.</description>
+      <evidence>http://127.0.0.1:18083/ redirects to https://example.com/</evidence>
+      <impact>Part of the application lives on hosts that were not assessed.</impact>
+      <remediation>Add the destination to the scope if you are authorized to test it.</remediation>
+    </finding>
+    <finding finding_id="PQ-HTTP-030-c69e70ee" rule_id="PQ-HTTP-030" severity="informational" category="informational" confidence="high" asset="127.0.0.1" port="18083">
+      <title>Web server discloses software version</title>
+      <description>The Server or X-Powered-By header includes a version number.</description>
+      <evidence>server: ProbeQuill-Lab/1.0</evidence>
+      <impact>Version strings help attackers choose exploits. Disclosure alone is not a vulnerability.</impact>
+      <remediation>Suppress or genericise version tokens (e.g., nginx server_tokens off).</remediation>
+    </finding>
+    <finding finding_id="PQ-SVC-005-3ad9831b" rule_id="PQ-SVC-005" severity="informational" category="informational" confidence="high" asset="127.0.0.1" port="18084">
+      <title>Service discloses software version (OpenSSH 9.6p1)</title>
+      <description>The service banner or protocol response includes a product version.</description>
+      <evidence>OpenSSH 9.6p1 — from greeting: SSH-2.0-OpenSSH_9.6p1 ProbeQuill-Lab-Emulator</evidence>
+      <impact>Version strings speed up attacker reconnaissance. ProbeQuill does not claim the version is vulnerable; check vendor advisories manually.</impact>
+      <remediation>Reduce banner detail where the software allows it, and keep the software patched.</remediation>
+    </finding>
+    <finding finding_id="PQ-SVC-005-9f997096" rule_id="PQ-SVC-005" severity="informational" category="informational" confidence="high" asset="127.0.0.1" port="18085">
+      <title>Service discloses software version (Redis 7.2.4)</title>
+      <description>The service banner or protocol response includes a product version.</description>
+      <evidence>Redis 7.2.4 — from probe:redis: PING answered +PONG without authentication; INFO server reports redis_version:7.2.4</evidence>
+      <impact>Version strings speed up attacker reconnaissance. ProbeQuill does not claim the version is vulnerable; check vendor advisories manually.</impact>
+      <remediation>Reduce banner detail where the software allows it, and keep the software patched.</remediation>
+    </finding>
+  </findings>
+</probequill>

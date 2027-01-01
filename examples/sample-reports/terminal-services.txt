@@ -1,0 +1,27 @@
+Scope: limited to the single target '127.0.0.1' (use --allow to authorize more).
+services: 1 host(s) · TCP 18080-18086 · 16 workers · 200 conn/s · timeout 1.0s
+127.0.0.1 (127.0.0.1)                                                                                         
+┏━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Port      ┃ State ┃ Service ┃ Product / version  ┃ Evidence                                                ┃
+┡━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ 18080/tcp │ open  │ http    │ ProbeQuill-Lab 1.0 │ HTTP/1.0 200 OK; Server: ProbeQuill-Lab/1.0             │
+│ 18081/tcp │ open  │ http    │ ProbeQuill-Lab 1.0 │ HTTP/1.0 301 Moved Permanently; Server:                 │
+│           │       │         │                    │ ProbeQuill-Lab/1.0                                      │
+│ 18082/tcp │ open  │ https   │ ProbeQuill-Lab 1.0 │ TLS (TLSv1.3) -> HTTP/1.0 200 OK; Server:               │
+│           │       │         │                    │ ProbeQuill-Lab/1.0                                      │
+│ 18083/tcp │ open  │ http    │ ProbeQuill-Lab 1.0 │ HTTP/1.0 302 Found; Server: ProbeQuill-Lab/1.0          │
+│ 18084/tcp │ open  │ ssh     │ OpenSSH 9.6p1      │ SSH-2.0-OpenSSH_9.6p1 ProbeQuill-Lab-Emulator           │
+│ 18085/tcp │ open  │ redis   │ Redis 7.2.4        │ PING answered +PONG without authentication; INFO server │
+│           │       │         │                    │ reports redis_version:7.2.4                             │
+└───────────┴───────┴─────────┴────────────────────┴─────────────────────────────────────────────────────────┘
+                                        1 closed TCP port(s) not shown                                        
+Findings                                                                                                   
+┏━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┓
+┃ Severity      ┃ Category         ┃ Finding                                            ┃ Asset           ┃
+┡━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━┩
+│ medium        │ misconfiguration │ Redis accepts commands without authentication      │ 127.0.0.1:18085 │
+│ informational │ informational    │ Service discloses software version (OpenSSH 9.6p1) │ 127.0.0.1:18084 │
+│ informational │ informational    │ Service discloses software version (Redis 7.2.4)   │ 127.0.0.1:18085 │
+└───────────────┴──────────────────┴────────────────────────────────────────────────────┴─────────────────┘
+Summary: 1 host(s); TCP 7 attempt(s) (2333.3/s): 6 open, 1 closed, 0 unknown (0 timeouts, 0 retries); 
+findings: medium 1, informational 2; 2.519s.

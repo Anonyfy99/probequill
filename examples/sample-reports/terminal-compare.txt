@@ -1,0 +1,8 @@
+Comparison e4bdc59ce2b9 (2026-11-24T18:52:44+00:00) → bb78a25e72c0 (2026-11-24T18:52:49+00:00)
+┏━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━┓
+┃ Change      ┃ Details             ┃
+┡━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━┩
+│ port opened │ 127.0.0.1 18087/tcp │
+└─────────────┴─────────────────────┘
+ports opened: 1, ports no longer open: 0, ports not rechecked: 0, services changed: 0, findings new: 0, 
+findings resolved: 0, findings changed: 0, findings unverified: 0

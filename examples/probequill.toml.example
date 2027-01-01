@@ -1,0 +1,20 @@
+# Copy to ./probequill.toml (auto-loaded) or pass with --config.
+# Only list systems you are authorized to test.
+
+[scope]
+allow = ["127.0.0.1", "192.168.56.0/24"]
+
+[profiles.lab]
+ports = "top100"
+timeout = 1.5
+workers = 8
+rate = 50
+retries = 1
+discover = true
+services = true
+
+[profiles.web-only]
+ports = "web"
+services = true
+web = true
+tls = true

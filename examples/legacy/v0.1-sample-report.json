@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "tool": "ProbeQuill 0.1.0",
+  "target": "127.0.0.1",
+  "resolved_address": "127.0.0.1",
+  "started_at": "2026-11-19T19:24:05+00:00",
+  "finished_at": "2026-11-19T19:24:06+00:00",
+  "scope": [
+    "127.0.0.1"
+  ],
+  "ports": [
+    {
+      "port": 8000,
+      "state": "open",
+      "reason": "TCP connection accepted"
+    }
+  ],
+  "services": [
+    {
+      "port": 8000,
+      "name": "http",
+      "confidence": "inferred",
+      "evidence": "Based on port convention only; not verified"
+    }
+  ],
+  "http": [
+    {
+      "port": 8000,
+      "scheme": "http",
+      "status": 200,
+      "headers": {
+        "server": "BaseHTTP/0.6 Python/3.13.5"
+      },
+      "cookies": [
+        {
+          "name": "test_session",
+          "secure": false,
+          "httponly": false,
+          "samesite": "lax"
+        }
+      ],
+      "redirect_present": false,
+      "error": null
+    }
+  ],
+  "tls": [],
+  "findings": [
+    {
+      "finding_id": "RF-001",
+      "title": "Content Security Policy not observed",
+      "severity": "low",
+      "confidence": "high",
+      "asset": "127.0.0.1:8000 (http)",
+      "description": "No CSP was observed in this response.",
+      "evidence": "No Content-Security-Policy response header",
+      "impact": "May reduce defense-in-depth against script injection; not proof of XSS.",
+      "remediation": "Evaluate and deploy an appropriate Content-Security-Policy.",
+      "source": "http",
+      "recorded_at": "2026-11-19T19:24:06+00:00"
+    },
+    {
+      "finding_id": "RF-004",
+      "title": "Cookie without HttpOnly attribute",
+      "severity": "low",
+      "confidence": "high",
+      "asset": "127.0.0.1:8000 (http)",
+      "description": "HttpOnly was not observed on this cookie.",
+      "evidence": "Cookie 'test_session' lacks HttpOnly",
+      "impact": "Client-side scripts may be able to access this cookie if it is not intentionally script-managed.",
+      "remediation": "Set HttpOnly on cookies not needed by JavaScript.",
+      "source": "http",
+      "recorded_at": "2026-11-19T19:24:06+00:00"
+    },
+    {
+      "finding_id": "RF-002",
+      "title": "MIME sniffing protection not observed",
+      "severity": "low",
+      "confidence": "high",
+      "asset": "127.0.0.1:8000 (http)",
+      "description": "The response did not include nosniff.",
+      "evidence": "No X-Content-Type-Options response header",
+      "impact": "Some browsers may infer a different content type in certain contexts.",
+      "remediation": "Set X-Content-Type-Options: nosniff where applicable.",
+      "source": "http",
+      "recorded_at": "2026-11-19T19:24:06+00:00"
+    },
+    {
+      "finding_id": "RF-003",
+      "title": "Explicit Referrer-Policy not observed",
+      "severity": "informational",
+      "confidence": "high",
+      "asset": "127.0.0.1:8000 (http)",
+      "description": "A response-level referrer policy was not observed.",
+      "evidence": "No Referrer-Policy response header",
+      "impact": "Browser defaults may not match the intended privacy policy.",
+      "remediation": "Consider a suitable Referrer-Policy such as strict-origin-when-cross-origin.",
+      "source": "http",
+      "recorded_at": "2026-11-19T19:24:06+00:00"
+    }
+  ],
+  "limitations": [
+    "Only explicitly allowlisted targets are scanned; the resolved connection IP is pinned.",
+    "TCP connect results do not establish whether a vulnerability is exploitable.",
+    "Service identification may be inferred from port numbers when banners are unavailable.",
+    "HTTP checks inspect one HEAD response per endpoint; redirects are not followed.",
+    "Missing security headers are defense-in-depth observations, not proof of compromise.",
+    "TLS verification uses the local system's trust store and clock.",
+    "Only common HTTP/TLS ports receive automatic protocol checks in 'assess'."
+  ]
+}

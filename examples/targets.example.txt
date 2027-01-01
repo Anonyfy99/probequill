@@ -1,0 +1,4 @@
+# One target per line: IP, hostname, or CIDR. Comments allowed.
+127.0.0.1
+# 192.168.56.10        # lab web server
+# 192.168.56.0/28      # needs --allow 192.168.56.0/28 (or wider)

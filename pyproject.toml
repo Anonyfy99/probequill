@@ -1,0 +1,94 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "probequill"
+version = "2.0.0"
+description = "Desktop security workstation: scoped reconnaissance, packet analysis and hands-on labs"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{name = "ProbeQuill contributors"}]
+keywords = ["pentesting", "security", "reconnaissance", "python", "networking"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Environment :: X11 Applications :: Qt",
+  "Environment :: MacOS X",
+  "Intended Audience :: Information Technology",
+  "Topic :: Security",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Operating System :: POSIX :: Linux",
+  "Operating System :: MacOS",
+]
+dependencies = [
+  "typer>=0.12,<1",
+  "rich>=13,<16",
+  "cryptography>=50,<52",
+]
+
+[project.optional-dependencies]
+desktop = ["PySide6-Essentials>=6.8,<7"]
+build = ["pyinstaller>=6.10,<7"]
+dev = ["pytest>=8,<10", "ruff>=0.8,<1", "mypy>=1.10,<3", "pip-audit>=2.7,<3"]
+
+[project.scripts]
+probequill = "probequill.cli:run"
+
+[project.gui-scripts]
+probequill-desktop = "probequill.gui.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"probequill.gui" = ["*.png", "*.svg"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "S", "SIM", "RUF"]
+ignore = [
+  "B008",    # Typer uses function calls in defaults by design
+  "S101",    # assert is fine in tests and for type narrowing
+  "S311",    # random is not used for security
+  "RUF001",  # typographic characters in user-facing strings are intentional
+  "RUF002",
+  "RUF003",
+  "SIM105",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "B011", "E501"]
+"benchmarks/**" = ["S603", "E501"]
+"packaging/**" = ["S603", "E402", "E501"]
+# Tables of columns, packets and exercise text read better one record per line.
+"src/probequill/gui/**" = ["E501", "B008"]
+"src/probequill/sandbox/**" = ["E501"]
+"src/probequill/packets/**" = ["E501", "SIM905"]
+"src/probequill/{pdf,store,dnstool,assistant}.py" = ["E501"]
+"src/probequill/cli.py" = ["B006"]  # Typer list options require list defaults
+"src/probequill/reporting.py" = ["E501"]  # inline HTML/CSS templates
+
+[tool.mypy]
+python_version = "3.11"
+packages = ["probequill"]
+mypy_path = "src"
+strict = true
+warn_unreachable = true
+disallow_any_generics = false
+
+# Branches for other operating systems look unreachable to a checker running on one of them.
+[[tool.mypy.overrides]]
+module = ["probequill.packets.capture", "probequill.store", "probequill.sandbox.network"]
+warn_unreachable = false

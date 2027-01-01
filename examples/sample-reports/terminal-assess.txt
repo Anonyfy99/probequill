@@ -1,0 +1,62 @@
+Scope: limited to the single target '127.0.0.1' (use --allow to authorize more).
+assess: 1 host(s) · TCP 18080-18085 · UDP 18086 · 16 workers · 200 conn/s · timeout 1.0s
+127.0.0.1 (127.0.0.1)                                                                                         
+┏━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Port      ┃ State ┃ Service ┃ Product / version  ┃ Evidence                                                ┃
+┡━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ 18080/tcp │ open  │ http    │ ProbeQuill-Lab 1.0 │ HTTP/1.0 200 OK; Server: ProbeQuill-Lab/1.0             │
+│ 18081/tcp │ open  │ http    │ ProbeQuill-Lab 1.0 │ HTTP/1.0 301 Moved Permanently; Server:                 │
+│           │       │         │                    │ ProbeQuill-Lab/1.0                                      │
+│ 18082/tcp │ open  │ https   │ ProbeQuill-Lab 1.0 │ TLS (TLSv1.3) -> HTTP/1.0 200 OK; Server:               │
+│           │       │         │                    │ ProbeQuill-Lab/1.0                                      │
+│ 18083/tcp │ open  │ http    │ ProbeQuill-Lab 1.0 │ HTTP/1.0 302 Found; Server: ProbeQuill-Lab/1.0          │
+│ 18084/tcp │ open  │ ssh     │ OpenSSH 9.6p1      │ SSH-2.0-OpenSSH_9.6p1 ProbeQuill-Lab-Emulator           │
+│ 18085/tcp │ open  │ redis   │ Redis 7.2.4        │ PING answered +PONG without authentication; INFO server │
+│           │       │         │                    │ reports redis_version:7.2.4                             │
+│ 18086/udp │ open  │ dns     │                    │ DNS response id matched, rcode=REFUSED, answers=0       │
+└───────────┴───────┴─────────┴────────────────────┴─────────────────────────────────────────────────────────┘
+HTTP http://127.0.0.1:18080/ → 200 — “Lab Intranet Portal”
+HTTP http://127.0.0.1:18081/ → 301 → https://127.0.0.1:18082/ (200)
+HTTP https://127.0.0.1:18082/ → 200 — “Lab Intranet Portal”
+HTTP http://127.0.0.1:18083/ → 302 → http://127.0.0.1:18083/ (302)
+  redirect not followed: out-of-scope
+TLS 127.0.0.1:18082 TLSv1.3 · trusted chain False · hostname match False · expires in 29 days · RSA 2048-bit
+Findings                                                                                                      
+┏━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┓
+┃ Severity      ┃ Category         ┃ Finding                                               ┃ Asset           ┃
+┡━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━┩
+│ medium        │ misconfiguration │ Cookie set without the Secure attribute over HTTPS    │ 127.0.0.1:18082 │
+│               │                  │ (lab_session)                                         │                 │
+│ medium        │ misconfiguration │ TLS certificate does not match the host name          │ 127.0.0.1:18082 │
+│ medium        │ misconfiguration │ Redis accepts commands without authentication         │ 127.0.0.1:18085 │
+│ low           │ misconfiguration │ Content-Security-Policy not set on HTML page          │ 127.0.0.1:18080 │
+│ low           │ misconfiguration │ X-Content-Type-Options: nosniff not set               │ 127.0.0.1:18080 │
+│ low           │ misconfiguration │ No clickjacking protection on HTML page               │ 127.0.0.1:18080 │
+│ low           │ potential        │ Cookie set without the HttpOnly attribute             │ 127.0.0.1:18080 │
+│               │                  │ (lab_session)                                         │                 │
+│ low           │ misconfiguration │ Plaintext HTTP does not redirect to HTTPS             │ 127.0.0.1:18080 │
+│ low           │ misconfiguration │ HSTS header not set on HTTPS response                 │ 127.0.0.1:18082 │
+│ low           │ misconfiguration │ Content-Security-Policy not set on HTML page          │ 127.0.0.1:18082 │
+│ low           │ misconfiguration │ X-Content-Type-Options: nosniff not set               │ 127.0.0.1:18082 │
+│ low           │ misconfiguration │ No clickjacking protection on HTML page               │ 127.0.0.1:18082 │
+│ low           │ informational    │ TLS certificate expires soon                          │ 127.0.0.1:18082 │
+│ low           │ misconfiguration │ TLS certificate is not trusted                        │ 127.0.0.1:18082 │
+│ informational │ informational    │ Referrer-Policy not set                               │ 127.0.0.1:18080 │
+│ informational │ informational    │ Cookie without an explicit SameSite attribute         │ 127.0.0.1:18080 │
+│               │                  │ (lab_session)                                         │                 │
+│ informational │ informational    │ Web server discloses software version                 │ 127.0.0.1:18080 │
+│ informational │ informational    │ Web server discloses software version                 │ 127.0.0.1:18081 │
+│ informational │ informational    │ Referrer-Policy not set                               │ 127.0.0.1:18082 │
+│ informational │ informational    │ Web server discloses software version                 │ 127.0.0.1:18082 │
+│ informational │ informational    │ Redirect leads outside the authorized scope           │ 127.0.0.1:18083 │
+│ informational │ informational    │ Web server discloses software version                 │ 127.0.0.1:18083 │
+│ informational │ informational    │ Service discloses software version (OpenSSH 9.6p1)    │ 127.0.0.1:18084 │
+│ informational │ informational    │ Service discloses software version (Redis 7.2.4)      │ 127.0.0.1:18085 │
+└───────────────┴──────────────────┴───────────────────────────────────────────────────────┴─────────────────┘
+Summary: 1 host(s); TCP 6 attempt(s) (2000.0/s): 6 open, 0 closed, 0 unknown (0 timeouts, 0 retries); 
+findings: medium 3, low 11, informational 10; 2.566s.
+JSON: out/probequill_assess_127.0.0.1_20261124T185246Z_e4bdc59ce2b9.json
+HTML: out/probequill_assess_127.0.0.1_20261124T185246Z_e4bdc59ce2b9.html
+CSV: out/probequill_assess_127.0.0.1_20261124T185246Z_e4bdc59ce2b9.csv
+FINDINGS CSV: out/probequill_assess_127.0.0.1_20261124T185246Z_e4bdc59ce2b9.findings.csv
+XML: out/probequill_assess_127.0.0.1_20261124T185246Z_e4bdc59ce2b9.xml

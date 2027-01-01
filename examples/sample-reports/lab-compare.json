@@ -1,0 +1,44 @@
+{
+  "before": {
+    "run_id": "e4bdc59ce2b9",
+    "started_at": "2026-11-24T18:52:44+00:00"
+  },
+  "after": {
+    "run_id": "bb78a25e72c0",
+    "started_at": "2026-11-24T18:52:49+00:00"
+  },
+  "hosts": {
+    "new": [],
+    "missing": []
+  },
+  "ports": {
+    "opened": [
+      {
+        "address": "127.0.0.1",
+        "port": 18087,
+        "protocol": "tcp"
+      }
+    ],
+    "no_longer_open": [],
+    "not_rechecked": []
+  },
+  "services": {
+    "changed": []
+  },
+  "findings": {
+    "new": [],
+    "resolved": [],
+    "changed": [],
+    "unverified": []
+  },
+  "summary": {
+    "ports_opened": 1,
+    "ports_no_longer_open": 0,
+    "ports_not_rechecked": 0,
+    "services_changed": 0,
+    "findings_new": 0,
+    "findings_resolved": 0,
+    "findings_changed": 0,
+    "findings_unverified": 0
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "schema_version": 3,
+  "tool": "ProbeQuill",
+  "tool_version": "1.0.0",
+  "command": "import-nmap",
+  "source": "Nmap XML",
+  "nmap_args": "nmap -sT -sV -Pn -p 18080-18085 -oX /home/claude/probequill/tests/data/nmap-lab.xml 127.0.0.1",
+  "nmap_version": "7.94SVN",
+  "started_at": "Tue Nov 24 12:34:18 2026",
+  "finished_at": "Tue Nov 24 12:35:47 2026",
+  "duration_seconds": 89.6,
+  "status": "completed",
+  "scope": [],
+  "targets": [
+    "127.0.0.1"
+  ],
+  "config": {
+    "source": "nmap-lab.xml"
+  },
+  "hosts": [
+    {
+      "target": "localhost",
+      "address": "127.0.0.1",
+      "family": "ipv4",
+      "discovery": {
+        "host": "127.0.0.1",
+        "address": "127.0.0.1",
+        "state": "up",
+        "evidence": "nmap: user-set",
+        "method": "nmap",
+        "latency_ms": null
+      },
+      "ports": [
+        {
+          "port": 18080,
+          "state": "open",
+          "reason": "nmap: syn-ack",
+          "protocol": "tcp"
+        },
+        {
+          "port": 18081,
+          "state": "open",
+          "reason": "nmap: syn-ack",
+          "protocol": "tcp"
+        },
+        {
+          "port": 18082,
+          "state": "open",
+          "reason": "nmap: syn-ack",
+          "protocol": "tcp"
+        },
+        {
+          "port": 18083,
+          "state": "open",
+          "reason": "nmap: syn-ack",
+          "protocol": "tcp"
+        },
+        {
+          "port": 18084,
+          "state": "open",
+          "reason": "nmap: syn-ack",
+          "protocol": "tcp"
+        },
+        {
+          "port": 18085,
+          "state": "open",
+          "reason": "nmap: syn-ack",
+          "protocol": "tcp"
+        }
+      ],
+      "udp": [],
+      "services": [
+        {
+          "port": 18080,
+          "service": "unknown",
+          "product": null,
+          "version": null,
+          "confidence": "low",
+          "method": "nmap:table",
+          "evidence": "Nmap service detection (method=table, conf=3)",
+          "protocol": "tcp",
+          "tls": false,
+          "banner": null,
+          "extra": {}
+        },
+        {
+          "port": 18081,
+          "service": "unknown",
+          "product": null,
+          "version": null,
+          "confidence": "low",
+          "method": "nmap:table",
+          "evidence": "Nmap service detection (method=table, conf=3)",
+          "protocol": "tcp",
+          "tls": false,
+          "banner": null,
+          "extra": {}
+        },
+        {
+          "port": 18082,
+          "service": "unknown",
+          "product": null,
+          "version": null,
+          "confidence": "low",
+          "method": "nmap:table",
+          "evidence": "Nmap service detection (method=table, conf=3)",
+          "protocol": "tcp",
+          "tls": true,
+          "banner": null,
+          "extra": {}
+        },
+        {
+          "port": 18083,
+          "service": "unknown",
+          "product": null,
+          "version": null,
+          "confidence": "low",
+          "method": "nmap:table",
+          "evidence": "Nmap service detection (method=table, conf=3)",
+          "protocol": "tcp",
+          "tls": false,
+          "banner": null,
+          "extra": {}
+        },
+        {
+          "port": 18084,
+          "service": "ssh",
+          "product": null,
+          "version": null,
+          "confidence": "high",
+          "method": "nmap:probed",
+          "evidence": "Nmap service detection (method=probed, conf=10)",
+          "protocol": "tcp",
+          "tls": false,
+          "banner": null,
+          "extra": {}
+        },
+        {
+          "port": 18085,
+          "service": "unknown",
+          "product": null,
+          "version": null,
+          "confidence": "low",
+          "method": "nmap:table",
+          "evidence": "Nmap service detection (method=table, conf=3)",
+          "protocol": "tcp",
+          "tls": false,
+          "banner": null,
+          "extra": {}
+        }
+      ],
+      "http": [],
+      "tls": [],
+      "tcp_ports_scanned": "18080-18085",
+      "udp_ports_scanned": "",
+      "closed_ports_omitted": 0,
+      "scanned": true,
+      "notes": []
+    }
+  ],
+  "findings": [],
+  "stats": {},
+  "limitations": [
+    "Imported from an existing Nmap XML file; ProbeQuill did not send any packets for this report."
+  ],
+  "run_id": "nmap-import",
+  "synthetic": false,
+  "host_count": 1
+}

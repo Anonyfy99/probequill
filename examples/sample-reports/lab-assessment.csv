@@ -1,0 +1,8 @@
+target,address,protocol,port,state,reason,service,product,version,confidence,tls,latency_ms
+127.0.0.1,127.0.0.1,tcp,18080,open,TCP handshake completed (SYN-ACK),http,ProbeQuill-Lab,1.0,high,False,1.89
+127.0.0.1,127.0.0.1,tcp,18081,open,TCP handshake completed (SYN-ACK),http,ProbeQuill-Lab,1.0,high,False,0.16
+127.0.0.1,127.0.0.1,tcp,18082,open,TCP handshake completed (SYN-ACK),https,ProbeQuill-Lab,1.0,high,True,0.94
+127.0.0.1,127.0.0.1,tcp,18083,open,TCP handshake completed (SYN-ACK),http,ProbeQuill-Lab,1.0,high,False,0.24
+127.0.0.1,127.0.0.1,tcp,18084,open,TCP handshake completed (SYN-ACK),ssh,OpenSSH,9.6p1,high,False,0.71
+127.0.0.1,127.0.0.1,tcp,18085,open,TCP handshake completed (SYN-ACK),redis,Redis,7.2.4,high,False,0.31
+127.0.0.1,127.0.0.1,udp,18086,open,Valid protocol response received,dns,,,,,
