@@ -44,7 +44,7 @@ mypy                      # strict
 
 | Environment | Result |
 |---|---|
-| macOS 26 arm64, Python 3.12 (version 2.0.0, 2027-01-01) | 321 passed, 4 skipped (all 4 need Linux accept-backlog behaviour) |
+| macOS 26 arm64, Python 3.12 (version 2.0.0, 2027-01-01) | 324 passed, 4 skipped (all 4 need Linux accept-backlog behaviour) |
 | Linux x86_64 container, Python 3.13.18 | 195 passed, 1 skipped (IPv6 unavailable) |
 | Same container, Python 3.11.18 and 3.12.16 (fresh clone, fresh venv) | all passed |
 | Linux arm64 VM on macOS, Python 3.12 | see the final section of `CHANGELOG.md` |

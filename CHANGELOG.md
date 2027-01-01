@@ -21,6 +21,7 @@
 - Title extraction took quadratic time on crafted HTML.
 - On macOS, a loopback self-connection was misreported (`EINVAL`).
 - Discovery progress moved only at the end.
+- On Windows, closed TCP ports timed out as `unknown`, and closed UDP ports were not recognized.
 - Invalid port numbers in Nmap XML raised an unhandled error; compact port ranges were unbounded.
 - Reports and the audit log were readable by other local users.
 - `cryptography` updated to 50 or later (PYSEC-2026-3552, 3553, 3554).

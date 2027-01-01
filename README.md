@@ -165,7 +165,7 @@ are genuine scan output, but of *emulated* services on 127.0.0.1, not of real se
 
 ```bash
 python -m pip install -e '.[desktop,dev]'
-pytest -q                            # 325 tests
+pytest -q                            # 328 tests
 ruff check . && ruff format --check . && mypy && pip-audit --skip-editable
 ```
 
@@ -188,8 +188,8 @@ Tests contact only loopback servers and the in-process lab. CI is configured for
 - Alerts are heuristics with fixed thresholds, tested on generated traffic only.
 - Live capture with the real administrator prompt was confirmed by hand on one Mac. Automated tests
   use a stand-in capture tool.
-- The test suite passes on macOS and Linux. On Windows, 7 of 325 tests fail: closed ports are reported
-  as `unknown` at short timeouts. Packaged desktop builds exist for macOS (Apple Silicon) only.
+- CI tests and packages the application on macOS, Linux and Windows. Only the macOS build has been
+  used by hand; live capture is untested on Windows and Linux.
 - Raw throughput is about 10k connection attempts/s on loopback (Python threads); see
   [docs/benchmarks.md](docs/benchmarks.md).
 
