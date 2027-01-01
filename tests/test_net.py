@@ -116,3 +116,16 @@ def test_refusal_is_reported_within_a_short_timeout(closed_port):
     """Windows needs about 2 s by default, which used to turn closed ports into 'unknown'."""
     outcome, attempts = probe_tcp(LOCAL, closed_port, ScanContext(timeout=0.5, retries=0))
     assert outcome.state == "closed" and attempts == 1 and outcome.latency_ms < 450
+
+
+def test_silence_is_unknown_on_every_platform():
+    """Stand-in for a dropped SYN, for systems where blackhole_port cannot produce one."""
+
+    class Silent:
+        def connect_tcp(self, _address, _port, _timeout):
+            raise TimeoutError("timed out")
+
+    ctx = ScanContext(timeout=0.1, retries=2, transport=Silent())
+    outcome, attempts = probe_tcp(LOCAL, 9, ctx)
+    assert outcome.state == "unknown" and outcome.timed_out
+    assert attempts == 3 and ctx.stats.tcp_timeouts == 3

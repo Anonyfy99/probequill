@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import socket
 import ssl
+import sys
 import threading
 import time
 from collections.abc import Callable, Iterator
@@ -196,12 +197,15 @@ def blackhole_port() -> Iterator[int]:
         fillers.append(sock)
     time.sleep(0.2)
     probe = socket.socket()
-    probe.settimeout(0.3)
+    # Windows refuses instead of dropping, but takes about 2 s to say so.
+    probe.settimeout(4 if sys.platform == "win32" else 0.3)
     try:
         probe.connect(("127.0.0.1", port))
         timed_out = False
-    except (TimeoutError, OSError):
+    except TimeoutError:
         timed_out = True
+    except OSError:
+        timed_out = False
     finally:
         probe.close()
     if not timed_out:
