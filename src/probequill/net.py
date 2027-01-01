@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import errno
 import socket
+import sys
 import threading
 import time
 from collections.abc import Iterator
@@ -178,6 +179,37 @@ def classify_error(exc: BaseException) -> ConnectOutcome:
     return ConnectOutcome("unknown", f"Connection error ({label})", None)
 
 
+WINDOWS_REFUSAL_DELAY = 3.0
+
+
+def _report_refusals_quickly(sock: socket.socket) -> None:
+    """Make Windows report a refused connection at once. Does nothing on other systems.
+
+    Windows answers an RST by sending the SYN again, twice, 500 ms apart. A closed port therefore
+    takes about 2 s to fail, which a shorter timeout would report as "no response". The ioctl turns
+    SYN retransmission off for this socket; ``ScanContext.retries`` covers lost packets instead.
+    """
+    if sys.platform == "win32":
+        import ctypes
+
+        sio_tcp_initial_rto = 0x98000011
+        # TCP_INITIAL_RTO_PARAMETERS: USHORT Rtt (unspecified), UCHAR MaxSynRetransmissions (none)
+        parameters = (ctypes.c_ubyte * 4)(0xFF, 0xFF, 0xFE, 0)
+        returned = ctypes.c_ulong()
+        # Best effort: Windows versions without this option keep the slower behaviour.
+        ctypes.WinDLL("ws2_32").WSAIoctl(
+            ctypes.c_size_t(sock.fileno()),
+            ctypes.c_ulong(sio_tcp_initial_rto),
+            ctypes.byref(parameters),
+            ctypes.c_ulong(ctypes.sizeof(parameters)),
+            None,
+            ctypes.c_ulong(0),
+            ctypes.byref(returned),
+            None,
+            None,
+        )
+
+
 def open_tcp(
     endpoint: Endpoint, port: int, ctx: ScanContext, timeout: float | None = None
 ) -> socket.socket:
@@ -194,6 +226,8 @@ def open_tcp(
     sock = socket.socket(endpoint.family, socket.SOCK_STREAM)
     try:
         sock.settimeout(limit)
+        if limit < WINDOWS_REFUSAL_DELAY:
+            _report_refusals_quickly(sock)
         try:
             sock.connect((endpoint.address, port))
         except OSError as exc:

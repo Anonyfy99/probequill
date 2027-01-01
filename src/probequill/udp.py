@@ -148,7 +148,8 @@ def _probe_with(
                 data = sock.recv(context.max_response_bytes)
         except (TimeoutError, OSError) as exc:
             outcome = classify_error(exc)
-            if outcome.state == "closed":
+            # Windows reports ICMP port unreachable on a connected UDP socket as a reset.
+            if outcome.state == "closed" or isinstance(exc, ConnectionResetError):
                 return UDPResult(
                     port, "closed", "ICMP port unreachable (connection refused)", probe=probe.name
                 )

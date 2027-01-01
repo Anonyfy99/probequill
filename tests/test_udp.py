@@ -107,3 +107,19 @@ def test_scan_udp_limits_and_order(udp_server, closed_port):
         scan_udp(LOCAL, list(range(1, 131)))
     with pytest.raises(UsageError):
         scan_udp(LOCAL, [53], workers=200)
+
+
+def test_windows_style_reset_means_closed(monkeypatch):
+    """Windows turns ICMP port unreachable into WSAECONNRESET on recv()."""
+    from probequill import udp
+
+    class Reset:
+        __enter__ = lambda self: self  # noqa: E731
+        __exit__ = lambda *_a: None  # noqa: E731
+        settimeout = send = lambda *_a: None
+
+        def recv(self, _size):
+            raise ConnectionResetError(10054, "reset")
+
+    monkeypatch.setattr(udp, "open_udp", lambda *_a: Reset())
+    assert probe_udp_one(LOCAL, 9, timeout=0.2).state == "closed"

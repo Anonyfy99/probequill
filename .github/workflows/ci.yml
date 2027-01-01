@@ -54,6 +54,14 @@ jobs:
         run: dist/ProbeQuill/ProbeQuill --self-test
         env:
           QT_QPA_PLATFORM: offscreen
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $app = Start-Process dist/ProbeQuill/ProbeQuill.exe --self-test -PassThru
+          if (-not $app.WaitForExit(120000)) { $app.Kill(); throw "self-test did not finish" }
+          if ($app.ExitCode -ne 0) { throw "self-test failed: $($app.ExitCode)" }
+        env:
+          QT_QPA_PLATFORM: offscreen
       - uses: actions/upload-artifact@v4
         with:
           name: ProbeQuill-${{ matrix.os }}

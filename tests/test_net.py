@@ -110,3 +110,9 @@ def test_loopback_self_connection_is_not_open(monkeypatch):
     outcome, _ = probe_tcp(LOCAL, port, ScanContext(timeout=1.0, retries=0))
     assert outcome.state == "closed"
     assert "self-connection" in outcome.reason
+
+
+def test_refusal_is_reported_within_a_short_timeout(closed_port):
+    """Windows needs about 2 s by default, which used to turn closed ports into 'unknown'."""
+    outcome, attempts = probe_tcp(LOCAL, closed_port, ScanContext(timeout=0.5, retries=0))
+    assert outcome.state == "closed" and attempts == 1 and outcome.latency_ms < 450
