@@ -188,7 +188,8 @@ Tests contact only loopback servers and the in-process lab. CI is configured for
 - Alerts are heuristics with fixed thresholds, tested on generated traffic only.
 - Live capture with the real administrator prompt was confirmed by hand on one Mac. Automated tests
   use a stand-in capture tool.
-- Built and tested on macOS (Apple Silicon). Windows and Linux desktop builds are untested.
+- The test suite passes on macOS and Linux. On Windows, 7 of 325 tests fail: closed ports are reported
+  as `unknown` at short timeouts. Packaged desktop builds exist for macOS (Apple Silicon) only.
 - Raw throughput is about 10k connection attempts/s on loopback (Python threads); see
   [docs/benchmarks.md](docs/benchmarks.md).
 

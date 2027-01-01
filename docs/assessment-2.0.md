@@ -33,7 +33,9 @@ deadline was first parsed as a complete one, and a misspelled filter field silen
 
 - **Live capture has one manual confirmation.** It worked with the real administrator prompt on one
   Mac. Automated tests use a stand-in tool, so a regression in the elevated step would not be caught.
-- **Windows and Linux desktop builds were not run.** CI is configured but has not been executed.
+- **Windows is not ready.** CI passes on macOS and Linux (Python 3.11 to 3.13). On Windows, 7 of 325
+  tests fail because closed ports are reported as `unknown` at short timeouts. Packaged Windows and
+  Linux desktop builds have not been run.
 - **Not notarized.** Other people's Macs will warn before the first start.
 - **Alerts were tuned and tested on generated traffic.** Their false-positive rate on real networks
   is unknown.
@@ -79,7 +81,7 @@ authorized systems.
 
 ## 6. Roadmap
 
-1. Run CI on all three systems and fix what it finds.
+1. Fix closed-port detection on Windows, then verify the packaged Windows and Linux builds.
 2. Apple Developer signing and notarization, and signed Windows builds.
 3. Measure alert accuracy on public labelled captures and publish the error rates.
 4. Compact packet storage, IP fragment reassembly, and more dissectors (SMB, Kerberos, LDAP, mDNS).
@@ -93,10 +95,10 @@ authorized systems.
 |---|---|---|
 | Correctness and evidence | 17 / 20 | Cross-checked and regression-tested; alerts lack real-world validation |
 | Security design | 16 / 20 | Strong boundaries; no independent review |
-| Testing | 16 / 20 | Broad automated suite; one platform; live capture checked by hand only |
+| Testing | 16 / 20 | Broad automated suite; Windows failures open; live capture checked by hand only |
 | Features for the intended use | 11 / 15 | Complete workflow; narrow protocol and signature coverage |
 | Usability | 7 / 10 | Checked at four window sizes and in both themes; no user testing |
-| Distribution and operations | 4 / 15 | Installable on one platform; no notarization, updates or proven CI |
+| Distribution and operations | 4 / 15 | Installable on one platform; no notarization or updates, and CI is red on Windows |
 
 It is ready as a portfolio project, for study, and for small authorized assessments by someone who
 checks the results. It is not ready for broad public distribution or as the only tool in a paid

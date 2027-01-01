@@ -22,7 +22,7 @@ python packaging/build.py
 
 The result is in `dist/`: a `.app` and `.dmg` on macOS, a folder and archive elsewhere. Check any
 build with `ProbeQuill --self-test`, which scans the lab, analyzes a capture and writes a PDF.
-Windows and Linux builds are configured in CI but have not been run on those systems yet.
+Windows and Linux builds are configured in CI but have not been produced there yet.
 
 Without packaging, `probequill gui` starts the same application.
 
