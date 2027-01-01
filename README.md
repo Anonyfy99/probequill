@@ -21,7 +21,8 @@ The screenshots show simulated lab data, as the amber banner states.
 
 ## Install
 
-**macOS (Apple Silicon):** open `ProbeQuill-2.0.0-arm64.dmg` and drag ProbeQuill to Applications.
+**macOS (Apple Silicon):** download `ProbeQuill-2.0.0-arm64.dmg` from
+[Releases](https://github.com/Anonyfy99/probequill/releases/latest), open it and drag ProbeQuill to Applications.
 The build is not notarized, so a downloaded copy needs one approval in System Settings. Details,
 shortcuts and data locations: [docs/desktop.md](docs/desktop.md).
 
