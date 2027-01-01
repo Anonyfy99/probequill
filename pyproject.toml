@@ -90,5 +90,11 @@ disallow_any_generics = false
 
 # Branches for other operating systems look unreachable to a checker running on one of them.
 [[tool.mypy.overrides]]
-module = ["probequill.packets.capture", "probequill.store", "probequill.sandbox.network"]
+module = [
+  "probequill.dnstool",
+  "probequill.interfaces",
+  "probequill.packets.capture",
+  "probequill.sandbox.network",
+  "probequill.store",
+]
 warn_unreachable = false
